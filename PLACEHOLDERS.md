@@ -32,7 +32,7 @@ The following projects currently use neutral placeholder images located in `publ
 
 ## 2. Live Demo Links & Database Migrations
 
-- **Capital Play**: The Live demo button (`https://capital--play.vercel.app`) has been temporarily removed because the backend database is currently down. Source code and screenshots remain active. The live demo link will return after the database migration is complete.
+- **Capital Play**: Live demo restored at `https://capital--play.vercel.app` (migrated from MySQL to PostgreSQL on Supabase). Source code and screenshots remain active.
 - **RideFlow**: The Live demo button (`https://ride--flow.vercel.app`) has been temporarily removed while the backend database is offline. RideFlow has moved to the "Also built" section with Source code only. The live demo link will return after database migration.
 
 ---

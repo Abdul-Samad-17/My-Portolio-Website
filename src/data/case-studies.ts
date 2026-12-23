@@ -47,6 +47,7 @@ export interface CaseStudy {
   results: CaseStudyResult[];
   tags: string[];
   aliases: string[];
+  live?: string;
 }
 
 export type CaseStudySlug =
@@ -241,7 +242,7 @@ export const caseStudies: CaseStudy[] = [
     employer: "Personal Project",
     period: "2025",
     oneLiner: "Sports ground booking platform with multi-role dashboards, automated slot engines, dynamic promotions, and live messaging.",
-    summary: "Full-stack sports venue booking platform built with React, Node.js, Express, MySQL, and Socket.io. Features 3 dedicated role dashboards (Player, Owner, Admin), real-time slot reservation, in-app messaging, a background 'Ghost Engine' that generates and releases slots, and a recursive promotion engine.",
+    summary: "Full-stack sports venue booking platform built with React, Node.js, Express, PostgreSQL (Supabase), and Socket.io. Features 3 dedicated role dashboards (Player, Owner, Admin), real-time slot reservation, in-app messaging, a background 'Ghost Engine' that generates and releases slots, and a recursive promotion engine.",
     problem: "Sports ground owners and players in urban areas struggle with manual venue coordination, frequent booking conflicts, delayed reservations, and low sports facility utilization.",
     constraints: [
       "Slot availability must synchronize in real time across concurrent users to eliminate double-booking.",
@@ -269,7 +270,7 @@ export const caseStudies: CaseStudy[] = [
     sections: [
       {
         heading: "Approach",
-        body: "Engineered a scalable full-stack web application with React and Node.js/Express backed by MySQL. Implemented Socket.io for bi-directional live communication, built 3 role-tailored dashboards, implemented JWT authentication with RBAC, and created background automated workers for slot scheduling and dynamic promotions.",
+        body: "Engineered a scalable full-stack web application with React and Node.js/Express backed by PostgreSQL on Supabase. Implemented Socket.io for bi-directional live communication, built 3 role-tailored dashboards, implemented JWT authentication with RBAC, and created background automated workers for slot scheduling and dynamic promotions.",
         points: [
           "3 role-tailored dashboards for Players, Owners, and Administrators",
           "Background Ghost Engine managing automated slot availability and timeouts",
@@ -278,15 +279,16 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
     ],
-    stack: ["React", "Express", "Node.js", "MySQL", "Socket.io", "Tailwind CSS"],
+    stack: ["React", "Express", "Node.js", "PostgreSQL", "Supabase", "Socket.io", "Tailwind CSS"],
     ownership: "Full-stack developer responsible for architecture, real-time socket communications, database design, and promotion engines.",
     results: [
       { metric: "50%", label: "More efficient booking management for owners" },
       { metric: "3x", label: "Increase in sports ground utilization" },
       { metric: "5x", label: "Faster booking turnaround for players" },
     ],
-    tags: ["Full-Stack", "React", "Node.js", "MySQL", "Socket.io", "Real-Time"],
+    tags: ["Full-Stack", "React", "Node.js", "PostgreSQL", "Supabase", "Socket.io", "Real-Time"],
     aliases: ["capital-play", "sports-booking", "ghost-engine", "venue-booking", "ground-booking"],
+    live: "https://capital--play.vercel.app",
   },
 ];
 

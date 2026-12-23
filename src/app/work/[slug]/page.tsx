@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download, ExternalLink } from "lucide-react";
 import { caseStudies, caseStudyBySlug, getAdjacentCaseStudies, getCaseStudyPath } from "@/data/case-studies";
 import { personalInfo } from "@/data/portfolio";
 import { getCaseStudyGraph, toJsonLd } from "@/lib/seo/jsonld";
@@ -121,6 +121,19 @@ const CaseStudyPage = async ({ params }: PageProps) => {
               <p className="mt-5 max-w-3xl text-lg leading-relaxed text-foreground/85" style={{ textWrap: "pretty" }}>
                 {study.oneLiner}
               </p>
+              {study.live && (
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href={study.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition-transform active:scale-95"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Live demo
+                  </a>
+                </div>
+              )}
             </Reveal>
 
             <Reveal delay={0.1}>

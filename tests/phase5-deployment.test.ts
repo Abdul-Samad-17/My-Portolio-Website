@@ -8,11 +8,15 @@ import { caseStudies } from "@/data/case-studies";
 import { getAiModel, AI_MODEL } from "@/lib/ai-config";
 import { SITE_URL } from "@/lib/site-config";
 
-test("Capital Play has no live link and keeps valid source repository", () => {
+test("Capital Play has restored live link and keeps valid source repository", () => {
   const capitalPlay = projects.find((p) => p.slug === "capital-play");
   assert.ok(capitalPlay, "Capital Play project must exist");
-  assert.equal(capitalPlay.live, undefined, "Capital Play live link must be removed pending DB migration");
+  assert.equal(capitalPlay.live, "https://capital--play.vercel.app", "Capital Play live link must be restored");
   assert.ok(capitalPlay.github.startsWith("https://github.com/"), "Capital Play must retain GitHub source");
+
+  const capitalPlayStudy = caseStudies.find((s) => s.slug === "capital-play");
+  assert.ok(capitalPlayStudy, "Capital Play case study must exist");
+  assert.equal(capitalPlayStudy.live, "https://capital--play.vercel.app", "Capital Play case study live link must be restored");
 });
 
 test("RideFlow is not featured and has no live link (Source only)", () => {

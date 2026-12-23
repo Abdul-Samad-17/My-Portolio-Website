@@ -72,7 +72,7 @@ After the Vercel build succeeds, verify the live deployment against this checkli
   - `/work/capital-play`
 - [ ] **Project Statuses**:
   - **Daftar**: Shows role "Built by Abdul Samad", Live Demo button, and Source.
-  - **Capital Play**: Shows Source button and screenshots (no broken Live demo link).
+  - **Capital Play**: Shows Live Demo button, Source button, and screenshots.
   - **RideFlow**: Appears in the "Also built" section with Source button only.
 
 ### B. Resume & Static Assets
