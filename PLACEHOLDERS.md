@@ -16,11 +16,12 @@ The following projects currently use neutral placeholder images located in `publ
   - `public/images/projects/daftar/daftar-skills-evaluation.png` — Objective evaluation report grading six workplace skills quoting user transcripts.
 
 ### Capital Play
-- Currently using: `public/images/projects/capital-play/placeholder.png`
-- **Expected screenshot filenames**:
-  - `public/images/projects/capital-play/capital-play-player-dashboard.png` — Player venue browsing, slot selection calendar, and booking flow.
-  - `public/images/projects/capital-play/capital-play-owner-dashboard.png` — Venue owner management dashboard, ground utilization stats, and pricing tiers.
-  - `public/images/projects/capital-play/capital-play-ghost-engine.png` — Automated slot lifecycle scheduler (Ghost Engine) and real-time Socket.io locking.
+- Real screenshots active in `public/images/projects/capital-play/`:
+  - `capital-play-homepage.png` — Landing page with venue discovery search.
+  - `capital-play-grounds.png` — Grounds discovery with sport filters and grid/map toggle.
+  - `capital-play-user-dashboard.png` — Player dashboard showing bookings, rewards, and activity feed.
+  - `capital-play-messaging.png` — Real-time Socket.io chat between owners and platform admin.
+  - `capital-play-admin-dashboard.png` — Admin dashboard with platform metrics and moderation shortcuts.
 
 ### RideFlow
 - Currently using: `public/images/projects/rideflow/placeholder.png`

@@ -26,6 +26,12 @@ export interface CaseStudySection {
   points?: string[];
 }
 
+export interface CaseStudyImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface CaseStudy {
   slug: string;
   kind: CaseStudyKind;
@@ -48,6 +54,7 @@ export interface CaseStudy {
   tags: string[];
   aliases: string[];
   live?: string;
+  images?: CaseStudyImage[];
 }
 
 export type CaseStudySlug =
@@ -241,54 +248,62 @@ export const caseStudies: CaseStudy[] = [
     title: "Capital Play",
     employer: "Personal Project",
     period: "2025",
-    oneLiner: "Sports ground booking platform with multi-role dashboards, automated slot engines, dynamic promotions, and live messaging.",
-    summary: "Full-stack sports venue booking platform built with React, Node.js, Express, PostgreSQL (Supabase), and Socket.io. Features 3 dedicated role dashboards (Player, Owner, Admin), real-time slot reservation, in-app messaging, a background 'Ghost Engine' that generates and releases slots, and a recursive promotion engine.",
-    problem: "Sports ground owners and players in urban areas struggle with manual venue coordination, frequent booking conflicts, delayed reservations, and low sports facility utilization.",
+    oneLiner: "Sports ground booking platform with 3 role dashboards, dynamic slot generation, rule-based promotions, and real-time messaging.",
+    summary: "Full-stack sports venue booking platform built with React, TypeScript, Node.js, Express, Sequelize, PostgreSQL (Supabase), and Socket.io. Features 3 dedicated role dashboards (Player, Owner, Admin), dynamic slot generation combining weekly availability and date overrides, an in-process booking expiration job ('Ghost Engine'), a rule-based promotion engine, live messaging, owner verification/banking, reviews, and moderation reports.",
+    problem: "Sports ground owners and players often rely on manual venue coordination, which leads to booking conflicts, stale pending holds, scattered chat history, and inconsistent administrative oversight.",
     constraints: [
-      "Slot availability must synchronize in real time across concurrent users to eliminate double-booking.",
-      "System must automatically manage unconfirmed reservation timeouts without manual owner intervention.",
-      "Architecture must support 3 distinct permission tiers (Player, Owner, Admin) with role-based access control.",
+      "Slot generation must merge recurring weekly availability, date-specific overrides/closures, and existing booked or blocked slots.",
+      "Unconfirmed pending bookings must expire automatically and release their slot holds without manual owner intervention.",
+      "Architecture must enforce 3 distinct permission tiers (Player, Owner, Admin) with JWT authentication, RBAC, and audit logging.",
     ],
     diagram: null,
     decisions: [
       {
-        choice: "Background Ghost Engine for slot lifecycle management",
-        why: "Automated recurring slot generation and time-bounded holds, releasing unconfirmed slots back to the public pool automatically.",
-        rejected: ["Manual venue owner approval flows that caused delayed confirmations and idle ground slots."],
+        choice: "Dynamic slot generation with an in-process expiration job",
+        why: "Slots are computed on demand from weekly availability, date overrides, and live slot states, while an expiration job checks overdue pending bookings every 5 minutes, marks them expired, releases their holds, and rolls back promotion usage.",
+        rejected: ["Manual venue owner approval flows that leave unconfirmed pending holds blocking slots indefinitely."],
       },
       {
-        choice: "Socket.io for real-time slot state and messaging",
-        why: "Delivered instantaneous UI updates when slots are selected, preventing reservation race conditions between concurrent players.",
-        rejected: ["Periodic HTTP polling which introduced latency windows where duplicate bookings could occur."],
+        choice: "Socket.io for real-time messaging and live updates",
+        why: "Provides persistent, bi-directional WebSocket chat between players, owners, and platform admins alongside live booking state updates backed by PostgreSQL.",
+        rejected: ["Periodic HTTP polling which added latency and unnecessary load for active chat conversations."],
       },
       {
-        choice: "Recursive promotion engine",
-        why: "Allowed owners to define cascading discounts and dynamic pricing structures to drive utilization during off-peak hours.",
-        rejected: ["Static fixed-rate pricing models that failed to improve low utilization."],
+        choice: "Rule-based promotion engine with usage rollback",
+        why: "Validates active ground-scoped promotions and rules during checkout, snapshots applied discounts on the booking, and rolls back promotion usage if a pending booking expires.",
+        rejected: ["Hardcoded flat discounts that could not be scoped to specific grounds or safely reverted on expiry."],
       },
     ],
     sections: [
       {
         heading: "Approach",
-        body: "Engineered a scalable full-stack web application with React and Node.js/Express backed by PostgreSQL on Supabase. Implemented Socket.io for bi-directional live communication, built 3 role-tailored dashboards, implemented JWT authentication with RBAC, and created background automated workers for slot scheduling and dynamic promotions.",
+        body: "Engineered a full-stack web application with React, TypeScript, Vite, and Tailwind CSS on the frontend (Vercel), and Node.js, Express, and Sequelize backed by PostgreSQL on Supabase (Render). Added Socket.io for live messaging, Cloudinary for media uploads, JWT authentication with RBAC, owner verification and banking workflows, ground reviews, and admin moderation with action logging.",
         points: [
           "3 role-tailored dashboards for Players, Owners, and Administrators",
-          "Background Ghost Engine managing automated slot availability and timeouts",
-          "Real-time concurrent slot locking and in-app messaging via Socket.io",
-          "Recursive promotion engine providing dynamic venue pricing",
+          "Dynamic slot generation merging weekly availability, date overrides, and booked/blocked states",
+          "In-process expiration job releasing overdue pending holds and rolling back promotion usage",
+          "Real-time persistent messaging via Socket.io and Cloudinary media storage",
+          "Owner verification, banking management, reviews, and admin moderation with audit logs",
         ],
       },
     ],
-    stack: ["React", "Express", "Node.js", "PostgreSQL", "Supabase", "Socket.io", "Tailwind CSS"],
-    ownership: "Full-stack developer responsible for architecture, real-time socket communications, database design, and promotion engines.",
+    stack: ["React", "TypeScript", "Node.js", "Express", "Sequelize", "PostgreSQL", "Supabase", "Socket.io", "Tailwind CSS", "Cloudinary"],
+    ownership: "Full-stack developer responsible for architecture, real-time socket communications, relational database design, slot/expiration logic, and promotion engine.",
     results: [
-      { metric: "50%", label: "More efficient booking management for owners" },
-      { metric: "3x", label: "Increase in sports ground utilization" },
-      { metric: "5x", label: "Faster booking turnaround for players" },
+      { metric: "3 Roles", label: "Dedicated Player, Owner, and Admin dashboards with RBAC" },
+      { metric: "Automated", label: "Dynamic slot generation and overdue booking expiration" },
+      { metric: "Real-time", label: "Persistent Socket.io messaging and live booking updates" },
     ],
     tags: ["Full-Stack", "React", "Node.js", "PostgreSQL", "Supabase", "Socket.io", "Real-Time"],
     aliases: ["capital-play", "sports-booking", "ghost-engine", "venue-booking", "ground-booking"],
     live: "https://capital--play.vercel.app",
+    images: [
+      { src: "/images/projects/capital-play/capital-play-homepage.png", alt: "Capital Play landing page", caption: "Landing page with venue discovery search" },
+      { src: "/images/projects/capital-play/capital-play-grounds.png", alt: "Capital Play grounds listing", caption: "Grounds discovery with sport filters and grid/map toggle" },
+      { src: "/images/projects/capital-play/capital-play-user-dashboard.png", alt: "Capital Play player dashboard", caption: "Player dashboard showing bookings, rewards, and activity feed" },
+      { src: "/images/projects/capital-play/capital-play-messaging.png", alt: "Capital Play real-time messaging", caption: "Real-time Socket.io chat between owners and platform admin" },
+      { src: "/images/projects/capital-play/capital-play-admin-dashboard.png", alt: "Capital Play admin dashboard", caption: "Admin dashboard with platform metrics and moderation shortcuts" },
+    ],
   },
 ];
 

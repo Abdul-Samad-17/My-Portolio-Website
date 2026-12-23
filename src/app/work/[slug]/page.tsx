@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download, ExternalLink } from "lucide-react";
@@ -73,6 +74,7 @@ const CaseStudyPage = async ({ params }: PageProps) => {
     ...(study.diagram ? [{ id: "architecture", label: "Architecture" }] : []),
     { id: "decisions", label: "Decisions" },
     ...study.sections.map((section) => ({ id: sectionId(section.heading), label: section.heading })),
+    ...(study.images && study.images.length > 0 ? [{ id: "screenshots", label: "Screenshots" }] : []),
     { id: "stack", label: "Stack" },
     { id: "ownership", label: "What was mine" },
   ];
@@ -293,6 +295,35 @@ const CaseStudyPage = async ({ params }: PageProps) => {
                 )}
               </Reveal>
             ))}
+
+                {study.images && study.images.length > 0 && (
+                  <Reveal>
+                    <h2 id="screenshots" className="heading-md mt-14 scroll-mt-28">Screenshots</h2>
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                      {study.images.map((image, idx) => (
+                        <figure
+                          key={image.src}
+                          className={`overflow-hidden rounded-2xl border border-white/10 glass-subtle ${idx === 0 ? "sm:col-span-2" : ""}`}
+                        >
+                          <div className="relative aspect-[16/10] w-full bg-black/40">
+                            <Image
+                              src={image.src}
+                              alt={image.alt}
+                              fill
+                              sizes={idx === 0 ? "(min-width: 1024px) 52rem, 100vw" : "(min-width: 1024px) 26rem, 100vw"}
+                              className="object-cover object-left-top"
+                            />
+                          </div>
+                          {image.caption && (
+                            <figcaption className="border-t border-white/10 px-4 py-3 text-xs text-muted-foreground">
+                              {image.caption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
+                    </div>
+                  </Reveal>
+                )}
 
                 <Reveal>
                   <h2 id="stack" className="heading-md mt-14 scroll-mt-28">Stack</h2>

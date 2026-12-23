@@ -363,24 +363,6 @@ const METRICS: MetricEntry[] = [
     source: "Daftar",
   },
   {
-    keys: ["booking management efficiency", "owner efficiency", "50%"],
-    value: "50%",
-    context: "Increase in booking management efficiency for ground owners using automated slot engines.",
-    source: "Capital Play",
-  },
-  {
-    keys: ["ground utilization", "sports ground utilization", "utilization"],
-    value: "3x",
-    context: "Increase in sports facility slot utilization through dynamic promotions and automated slot holds.",
-    source: "Capital Play",
-  },
-  {
-    keys: ["booking turnaround", "faster bookings", "5x faster"],
-    value: "5x",
-    context: "Speedup in venue booking turnaround for players compared to manual coordination.",
-    source: "Capital Play",
-  },
-  {
     keys: ["search speedup", "cinegraphx speedup", "5x faster search"],
     value: "5x",
     context: "Search speedup compared to linear scan baseline using custom AVL trees and graphs in CineGraphX.",
