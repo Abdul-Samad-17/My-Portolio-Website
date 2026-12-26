@@ -123,17 +123,31 @@ const CaseStudyPage = async ({ params }: PageProps) => {
               <p className="mt-5 max-w-3xl text-lg leading-relaxed text-foreground/85" style={{ textWrap: "pretty" }}>
                 {study.oneLiner}
               </p>
-              {study.live && (
+              {(study.live || (study.links && study.links.length > 0)) && (
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href={study.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition-transform active:scale-95"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    Live demo
-                  </a>
+                  {study.live && (
+                    <a
+                      href={study.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition-transform active:scale-95"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      Live demo
+                    </a>
+                  )}
+                  {study.links?.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      {link.label}
+                    </a>
+                  ))}
                 </div>
               )}
             </Reveal>
@@ -305,14 +319,40 @@ const CaseStudyPage = async ({ params }: PageProps) => {
                           key={image.src}
                           className={`overflow-hidden rounded-2xl border border-white/10 glass-subtle ${idx === 0 ? "sm:col-span-2" : ""}`}
                         >
-                          <div className="relative aspect-[16/10] w-full bg-black/40">
-                            <Image
-                              src={image.src}
-                              alt={image.alt}
-                              fill
-                              sizes={idx === 0 ? "(min-width: 1024px) 52rem, 100vw" : "(min-width: 1024px) 26rem, 100vw"}
-                              className="object-cover object-left-top"
-                            />
+                          <div
+                            className={`relative w-full ${
+                              image.fit === "contain"
+                                ? "bg-white p-3 sm:p-5"
+                                : "aspect-[16/10] bg-black/40"
+                            }`}
+                          >
+                            {image.fit === "contain" ? (
+                              <a
+                                href={image.src}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Open full-size image: ${image.alt}`}
+                                title="Open full size in a new tab"
+                                className="block"
+                              >
+                                <Image
+                                  src={image.src}
+                                  alt={image.alt}
+                                  width={image.width ?? 1800}
+                                  height={image.height ?? 484}
+                                  sizes="(min-width: 1024px) 52rem, 100vw"
+                                  className="h-auto w-full object-contain"
+                                />
+                              </a>
+                            ) : (
+                              <Image
+                                src={image.src}
+                                alt={image.alt}
+                                fill
+                                sizes={idx === 0 ? "(min-width: 1024px) 52rem, 100vw" : "(min-width: 1024px) 26rem, 100vw"}
+                                className="object-cover object-left-top"
+                              />
+                            )}
                           </div>
                           {image.caption && (
                             <figcaption className="border-t border-white/10 px-4 py-3 text-xs text-muted-foreground">
