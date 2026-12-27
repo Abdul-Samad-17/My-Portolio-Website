@@ -11,7 +11,7 @@ export const CACHED_ANSWERS: Record<string, CachedAnswer> = {
     question: "What has he built?",
     answer:
       "Abdul Samad has built machine learning pipelines, edge computer-vision robotics, multi-agent systems, and production full-stack platforms:\n\n" +
-      "### Production Systems & Case Studies\n" +
+      "### Case Studies\n" +
       "- **[Content-Refresh Scoring Pipeline (FlyRank)](/work/content-refresh-pipeline)**: Predictive ML pipeline ranking content pages by decline risk. Designed feature engineering, leakage audit, and client-holdout validation using DuckDB and Random Forest, achieving **0.74 precision@50 (3x improvement over baseline)**.\n" +
       "- **[AI Assistive Navigation System](/work/assistive-navigation)**: Assistive edge robotics architecture for visually impaired individuals using YOLOv8, DeepSORT, ROS2, and 360-degree LiDAR-camera sensor fusion on Raspberry Pi 4 (<200ms audio feedback latency, 70% collision risk reduction).\n" +
       "- **[Daftar](/work/daftar)**: Multi-agent workplace simulation built by Abdul Samad at AICON'26 with team nexora. Simulates a graduate's 'first shift' with AI colleagues (Gemini + Next.js), running hidden browser tests and grading 6 workplace skills quoting user transcripts ([trydaftar.vercel.app](https://trydaftar.vercel.app)).\n" +

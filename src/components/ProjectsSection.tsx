@@ -304,13 +304,13 @@ const ProjectsSection = () => {
             Selected <span className="text-gradient">Work</span>
           </h2>
           <p className="mb-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Agent architectures, retrieval pipelines, platform services, and end-to-end AI applications I have built and deployed.
+            ML pipelines, a networking research study, multi-agent simulations, and full-stack applications I have built.
           </p>
         </Reveal>
 
         {/* Tier 1 — the featured case studies, the only cards carrying metrics on
             their face. Labelled by what they are rather than by employer, since the
-            row sits above a link to all 13 studies across three contexts. */}
+            row sits above a link to all 5 case studies. */}
         <Reveal className="mb-6">
           <div className="flex items-center gap-4">
             <h3 className="font-mono text-xs uppercase tracking-widest text-primary">Featured case studies</h3>

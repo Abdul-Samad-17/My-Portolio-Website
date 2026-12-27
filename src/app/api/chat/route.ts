@@ -1208,7 +1208,7 @@ Rules:
 function getDefaultSuggestions() {
   return [
     "Which project best shows your backend depth?",
-    "How do you approach platform reliability?",
+    "How do you prevent data leakage in ML pipelines?",
     "Which build shows end-to-end ownership?",
     "What's the best way to connect with you?"
   ];

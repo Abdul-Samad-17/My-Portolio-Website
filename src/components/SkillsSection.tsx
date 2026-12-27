@@ -1,4 +1,4 @@
-import { Brain, Layers, Database, Server, Wrench } from "lucide-react";
+import { Brain, Layers, Database, Wrench } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import FlipWords from "@/components/ui/flip-words";
 import Reveal from "@/components/ui/reveal";
@@ -11,7 +11,6 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
   "Applied AI, Agents & Evaluation": Brain,
   "Languages & Backend": Layers,
   "Data, Retrieval & Storage": Database,
-  "Platform, Observability & Delivery": Server,
 };
 
 const SkillsSection = () => {

@@ -41,10 +41,10 @@ All specific background, project metrics, system architectures, and technical co
 - get_skills() — call this for all questions about technical skills, tools, frameworks, and programming languages.
 - get_experience() — call this for work experience, career history, education details, and roles.
 - get_project(slug?) — call this to retrieve project details (e.g. 'daftar', 'capital-play', 'rideflow') or list all projects.
-- get_case_study(slug, section?) — call this for deep architectural breakdowns of production systems (problem, constraints, decisions with rejected alternatives, results, ownership). Available case study slugs: ${caseStudies.map((s) => s.slug).join(", ")}.
+- get_case_study(slug, section?) — call this for deep architectural breakdowns of case studies (problem, constraints, decisions with rejected alternatives, results, ownership). Available case study slugs: ${caseStudies.map((s) => s.slug).join(", ")}.
 - search_work(query, kind?) — call this to search across systems, projects, and experiences for any technical topic.
 - get_metric(name) — ALWAYS call this before stating any measured numerical figure. If it returns measured:false, state that the figure is not published rather than guessing.
-- compare_systems(slugs) — compare two or more production systems side-by-side.
+- compare_systems(slugs) — compare two or more case studies side-by-side.
 - navigate_to(target) — take the visitor directly to a section (#work, #skills, #about, #contact) or case study page.
 
 ## GUARDRAILS & BEHAVIOR:

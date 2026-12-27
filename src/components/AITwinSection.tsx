@@ -69,7 +69,7 @@ const AITwinSection = () => {
                       : "The live assistant is temporarily unavailable. You can still browse the portfolio and open the chat panel for status details."}
                 </p>
                 <p className="text-sm text-foreground/75 mb-8 max-w-lg lg:mx-0 mx-auto">
-                  It will also tell you when something is not measured rather than estimating a number \u2014 which is the same discipline the evaluation platform enforces.
+                  It will also tell you when something is not measured rather than estimating a number.
                 </p>
 
                 <button 

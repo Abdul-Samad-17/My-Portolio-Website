@@ -180,7 +180,7 @@ const ContactSection = () => {
                 <div>
                   <h3 className="heading-lg mb-3">Let&apos;s Build Something</h3>
                   <p className="text-base text-muted-foreground leading-relaxed" style={{ textWrap: "pretty" }}>
-                    If you are hiring for Applied AI systems, AI product engineering, agent workflows, or AI-platform reliability, I would welcome a conversation about the team, workflow, or problem you are solving. I&apos;m also open to thoughtful collaborations and open-source conversations.
+                    If you are hiring for Applied AI engineering, ML pipelines, computer-vision robotics, multi-agent systems, or full-stack AI products, I would welcome a conversation about the team, workflow, or problem you are solving. I&apos;m also open to thoughtful collaborations and open-source conversations.
                   </p>
                 </div>
 

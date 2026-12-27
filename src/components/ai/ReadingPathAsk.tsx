@@ -5,15 +5,15 @@ import { Compass } from "lucide-react";
 import { InlineAnswer } from "@/components/ai/InlineAnswer";
 
 const EXAMPLES = [
-  "Which study proves he can debug production infrastructure?",
-  "Which two studies show agent memory and tool governance?",
+  "Which study compares schedule knowledge vs. learned congestion control?",
+  "Which study focuses on ML pipelines and leakage auditing?",
   "What should I read if I only have five minutes?",
 ];
 
 /**
  * "What should I read to judge X?" box for the /work index.
  *
- * Nine-plus studies is enough that a visitor without a specific study in mind
+ * Five studies is enough that a visitor without a specific study in mind
  * benefits from a ranked entry point rather than scanning every card. Seeded
  * with concrete example questions rather than a bare "ask me anything" input,
  * since an empty box invites a vague question that produces a thin answer.
@@ -48,7 +48,7 @@ export function ReadingPathAsk() {
           type="text"
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder="e.g. Which study best shows agent evaluation?"
+          placeholder="e.g. Which study shows ML pipeline evaluation?"
           className="flex-1 rounded-xl border border-white/10 bg-black/5 px-4 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50 dark:bg-white/5"
         />
         <button type="submit" className="btn-cta-secondary shrink-0 justify-center">

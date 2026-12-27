@@ -270,7 +270,7 @@ const ExperienceSection = () => {
                     <span className="text-gradient">Experience</span>
                   </h2>
                   <p className="max-w-md leading-relaxed text-muted-foreground">
-                    I’ve grown from building public-sector software into delivering Applied AI systems, working through stakeholder discovery, agent architecture, governed tool integration, rollout, debugging, and iteration.
+                    I build Applied AI and full-stack systems—from ML scoring pipelines and computer-vision robotics to multi-agent simulations and real-time web platforms.
                   </p>
 
                   <div className="hidden lg:block">

@@ -50,7 +50,7 @@ export const TOOL_DEFINITIONS = [
     function: {
       name: "search_work",
       description:
-        "Search across Abdul Samad's production systems (case studies), personal projects, and experience bullets. Use this first for any question about what he has built, worked on, or is capable of.",
+        "Search across Abdul Samad's case studies, personal projects, and experience bullets. Use this first for any question about what he has built, worked on, or is capable of.",
       parameters: {
         type: "object",
         properties: {
@@ -73,7 +73,7 @@ export const TOOL_DEFINITIONS = [
     function: {
       name: "get_case_study",
       description:
-        "Retrieve the full detail of one production system: problem, constraints, architecture decisions with rejected alternatives, measured results, stack, and the ownership boundary. Use when the visitor asks how something works or wants depth.",
+        "Retrieve the full detail of one case study: problem, constraints, architecture decisions with rejected alternatives, measured results, stack, and the ownership boundary. Use when the visitor asks how something works or wants depth.",
       parameters: {
         type: "object",
         properties: {
@@ -115,7 +115,7 @@ export const TOOL_DEFINITIONS = [
     function: {
       name: "compare_systems",
       description:
-        "Compare two or more production systems side by side on stack, measured results, and ownership.",
+        "Compare two or more case studies side by side on stack, measured results, and ownership.",
       parameters: {
         type: "object",
         properties: {
@@ -153,7 +153,7 @@ export const TOOL_DEFINITIONS = [
         properties: {
           slug: {
             type: "string",
-            description: "Optional project slug (e.g. 'example-project-one', 'example-project-two').",
+            description: "Optional project slug (e.g. 'daftar', 'capital-play').",
           },
         },
         required: [],
