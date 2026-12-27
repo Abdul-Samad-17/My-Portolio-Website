@@ -34,7 +34,7 @@ Configure these in the Vercel project dashboard under **Settings** > **Environme
 | `RESEND_API_KEY` | **Yes** (for Contact Form) | None | API key from [resend.com](https://resend.com) for sending contact messages. Example: `re_xyz789...` |
 | `CONTACT_EMAIL_FROM` | No | `onboarding@resend.dev` | Sender address verified in Resend. Example: `Abdul Samad Portfolio <onboarding@resend.dev>` or `contact@abdulsamad.dev`. |
 | `CONTACT_EMAIL_TO` | No | `abdulsammadsardar17@gmail.com` | Destination inbox for visitor contact inquiries. |
-| `NEXT_PUBLIC_SITE_URL` | Recommended | `https://abdul-samad-portfolio.example.com` | Production canonical site URL (e.g. `https://abdulsamad.dev`). Used for metadataBase, canonical links, OpenGraph cards, sitemap, and robots.txt. |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | `https://abdul-samad-17-portfolio.vercel.app` | Production canonical site URL (e.g. `https://abdul-samad-17-portfolio.vercel.app`). Used for metadataBase, canonical links, OpenGraph cards, sitemap, and robots.txt. |
 | `SITE_URL` | No | Inherits `NEXT_PUBLIC_SITE_URL` | Optional server-side alias for the canonical site URL. |
 
 > [!TIP]

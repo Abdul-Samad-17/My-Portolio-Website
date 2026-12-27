@@ -160,7 +160,7 @@ export const projects: Project[] = [
     role: "Built by Abdul Samad",
     timeline: "AICON'26 Build With AI",
     complexity: "Multi-agent persona coordination, hidden browser testing, AI evaluation quoting user transcripts",
-    images: ["/images/projects/daftar/placeholder.png"],
+    images: ["/images/projects/daftar/daftar-homepage.png"],
     tech: ["Gemini", "Next.js", "Vercel", "TypeScript", "Tailwind CSS"],
     github: "https://github.com/Abdul-Samad-17/daftar",
     live: "https://trydaftar.vercel.app",

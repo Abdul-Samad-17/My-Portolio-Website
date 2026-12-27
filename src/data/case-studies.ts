@@ -74,14 +74,95 @@ export type CaseStudySlug =
   | "capital-play";
 
 export const CASE_STUDY_SLUGS: CaseStudySlug[] = [
+  "schedule-aware-cc",
   "content-refresh-pipeline",
   "assistive-navigation",
   "daftar",
-  "schedule-aware-cc",
   "capital-play",
 ];
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "schedule-aware-cc",
+    kind: "system",
+    theme: "pipelines",
+    featured: true,
+    title: "How much of learned congestion control is just knowing the schedule?",
+    employer: "Co-author (with Faizan Ahmed)",
+    period: "Semester project, 2026",
+    oneLiner: "Measuring how much of learned congestion control's gain comes from schedule knowledge versus learning.",
+    summary: "Co-authored semester project (with Faizan Ahmed, 2026) building a flow-level simulator, a 121-parameter rate controller, and baselines given the same schedule knowledge. About 95% of the gain in mean slowdown came from knowing the schedule, and learning's extra edge was significant only under distribution shift.",
+    problem: "AI training sends data in synchronized bursts, and one slow flow stalls the whole step. Learned controllers often look strong because their baselines lack the same information.",
+    constraints: [
+      "Evaluated on a single simulated bottleneck.",
+      "Used re-implemented baselines rather than original implementations.",
+      "No hardware test was conducted.",
+    ],
+    diagram: null,
+    decisions: [
+      {
+        choice: "Give baselines the same schedule knowledge as the learned controller",
+        why: "Separates the gain from having schedule information from any extra benefit of learning.",
+        rejected: ["Comparing learned controllers only against uninformed baselines that lack the same information."],
+      },
+      {
+        choice: "Compact 121-parameter rate controller",
+        why: "Kept the learned controller small and evaluated against a simple rule given the same schedule knowledge.",
+      },
+      {
+        choice: "Check findings with a packet-level check and distribution shift",
+        why: "Tested whether the flow-level edge over the simple rule held under distribution shift and at packet level.",
+      },
+    ],
+    sections: [
+      {
+        heading: "What we built",
+        body: "Built a flow-level simulator, a 121-parameter rate controller, and baselines given the same schedule knowledge to compare fairly against an uninformed Barre-style baseline.",
+        points: [
+          "Flow-level simulator",
+          "121-parameter rate controller",
+          "Baselines given the same schedule knowledge",
+        ],
+      },
+      {
+        heading: "Results",
+        body: "On mean slowdown (lower is better), the learned policy reached 1.293, the simple rule reached 1.311, and the uninformed Barre-style baseline reached 1.646. About 95% of the gain came from knowing the schedule, and learning's extra edge was significant only under distribution shift.",
+      },
+      {
+        heading: "What didn't work",
+        body: "Forecasting other jobs' compute time gave no benefit. In the packet-level check, the simple rule and the learned policy tied.",
+      },
+      {
+        heading: "Limits",
+        body: "Single simulated bottleneck, re-implemented baselines, and no hardware test. AI agents assisted implementation and drafting.",
+      },
+    ],
+    stack: ["Networking", "Machine Learning", "RDMA", "Python", "Numba"],
+    ownership: "Co-author (with Faizan Ahmed), semester project, 2026. AI agents assisted implementation and drafting.",
+    results: [
+      { metric: "1.293", label: "Learned policy mean slowdown (lower is better)" },
+      { metric: "1.311", label: "Simple rule mean slowdown (lower is better)" },
+      { metric: "1.646", label: "Uninformed Barre-style mean slowdown" },
+      { metric: "~95%", label: "Share of gain from knowing the schedule" },
+    ],
+    tags: ["Networking", "Machine Learning", "RDMA", "Python", "Numba"],
+    aliases: ["schedule-aware-cc", "congestion-control", "rdma", "numba", "faizan-ahmed"],
+    links: [
+      { label: "Code", href: "https://github.com/Abdul-Samad-17/schedule-aware-cc" },
+      { label: "Paper", href: "https://github.com/Abdul-Samad-17/schedule-aware-cc/blob/main/paper/schedule-aware-cc-paper.pdf" },
+      { label: "DOI", href: "https://doi.org/10.5281/zenodo.25668108" },
+    ],
+    images: [
+      {
+        src: "/images/projects/schedule-aware-cc/schedule-aware-cc-architecture-v2.png",
+        alt: "Diagram of schedule-aware rate control: a fair-share anchor and a small learned policy set each flow's rate on a shared bottleneck.",
+        caption: "System overview: traffic, controller, bottleneck, training and results (flow-level simulation).",
+        fit: "contain",
+        width: 3600,
+        height: 2240,
+      },
+    ],
+  },
   {
     slug: "content-refresh-pipeline",
     kind: "system",
@@ -199,7 +280,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "daftar",
     kind: "system",
     theme: "agents",
-    featured: true,
+    featured: false,
     title: "Daftar: Workplace Simulation",
     employer: "AICON'26 Build With AI",
     period: "2026",
@@ -250,85 +331,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     tags: ["Multi-Agent", "Gemini", "Next.js", "AI Simulation", "LLM Evaluation"],
     aliases: ["daftar", "trydaftar", "workplace-simulation", "nexora", "team-nexora"],
-  },
-  {
-    slug: "schedule-aware-cc",
-    kind: "system",
-    theme: "pipelines",
-    featured: false,
-    title: "How much of learned congestion control is just knowing the schedule?",
-    employer: "Co-author (with Faizan Ahmed)",
-    period: "Semester project, 2026",
-    oneLiner: "Measuring how much of learned congestion control's gain comes from schedule knowledge versus learning.",
-    summary: "Co-authored semester project (with Faizan Ahmed, 2026) building a flow-level simulator, a 121-parameter rate controller, and baselines given the same schedule knowledge. About 95% of the gain in mean slowdown came from knowing the schedule, and learning's extra edge was significant only under distribution shift.",
-    problem: "AI training sends data in synchronized bursts, and one slow flow stalls the whole step. Learned controllers often look strong because their baselines lack the same information.",
-    constraints: [
-      "Evaluated on a single simulated bottleneck.",
-      "Used re-implemented baselines rather than original implementations.",
-      "No hardware test was conducted.",
-    ],
-    diagram: null,
-    decisions: [
-      {
-        choice: "Give baselines the same schedule knowledge as the learned controller",
-        why: "Separates the gain from having schedule information from any extra benefit of learning.",
-        rejected: ["Comparing learned controllers only against uninformed baselines that lack the same information."],
-      },
-      {
-        choice: "Compact 121-parameter rate controller",
-        why: "Kept the learned controller small and evaluated against a simple rule given the same schedule knowledge.",
-      },
-      {
-        choice: "Check findings with a packet-level check and distribution shift",
-        why: "Tested whether the flow-level edge over the simple rule held under distribution shift and at packet level.",
-      },
-    ],
-    sections: [
-      {
-        heading: "What we built",
-        body: "Built a flow-level simulator, a 121-parameter rate controller, and baselines given the same schedule knowledge to compare fairly against an uninformed Barre-style baseline.",
-        points: [
-          "Flow-level simulator",
-          "121-parameter rate controller",
-          "Baselines given the same schedule knowledge",
-        ],
-      },
-      {
-        heading: "Results",
-        body: "On mean slowdown (lower is better), the learned policy reached 1.293, the simple rule reached 1.311, and the uninformed Barre-style baseline reached 1.646. About 95% of the gain came from knowing the schedule, and learning's extra edge was significant only under distribution shift.",
-      },
-      {
-        heading: "What didn't work",
-        body: "Forecasting other jobs' compute time gave no benefit. In the packet-level check, the simple rule and the learned policy tied.",
-      },
-      {
-        heading: "Limits",
-        body: "Single simulated bottleneck, re-implemented baselines, and no hardware test. AI agents assisted implementation and drafting.",
-      },
-    ],
-    stack: ["Networking", "Machine Learning", "RDMA", "Python", "Numba"],
-    ownership: "Co-author (with Faizan Ahmed), semester project, 2026. AI agents assisted implementation and drafting.",
-    results: [
-      { metric: "1.293", label: "Learned policy mean slowdown (lower is better)" },
-      { metric: "1.311", label: "Simple rule mean slowdown (lower is better)" },
-      { metric: "1.646", label: "Uninformed Barre-style mean slowdown" },
-      { metric: "~95%", label: "Share of gain from knowing the schedule" },
-    ],
-    tags: ["Networking", "Machine Learning", "RDMA", "Python", "Numba"],
-    aliases: ["schedule-aware-cc", "congestion-control", "rdma", "numba", "faizan-ahmed"],
-    links: [
-      { label: "Code", href: "https://github.com/Abdul-Samad-17/schedule-aware-cc" },
-      { label: "Paper", href: "https://github.com/Abdul-Samad-17/schedule-aware-cc/blob/main/paper/schedule-aware-cc-paper.pdf" },
-      { label: "DOI", href: "https://doi.org/10.5281/zenodo.25668108" },
-    ],
     images: [
       {
-        src: "/images/projects/schedule-aware-cc/schedule-aware-cc-architecture-v2.png",
-        alt: "Diagram of schedule-aware rate control: a fair-share anchor and a small learned policy set each flow's rate on a shared bottleneck.",
-        caption: "System overview: traffic, controller, bottleneck, training and results (flow-level simulation).",
-        fit: "contain",
-        width: 3600,
-        height: 2240,
+        src: "/images/projects/daftar/daftar-homepage.png",
+        alt: "Daftar landing page showing the first-day workplace simulation setup",
+        caption: "Daftar landing page at trydaftar.vercel.app",
       },
     ],
   },

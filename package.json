@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A modern Next.js portfolio for Abdul Samad showcasing Applied AI engineering work, projects, experience, and interactive AI-powered features.",
   "type": "module",
-  "homepage": "https://abdul-samad-portfolio.example.com",
+  "homepage": "https://abdul-samad-17-portfolio.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Abdul-Samad-17/My-Portolio-Website.git"
