@@ -761,6 +761,7 @@ export async function POST(request: Request) {
 
       const sources: string[] = [];
       const refusals: string[] = [];
+      const openedCaseStudySlugs: string[] = [];
       let toolCount = 0;
       let rounds = 0;
       let answer = "";
@@ -943,7 +944,28 @@ export async function POST(request: Request) {
             const result = executeTool({ id: callId, name, args });
             toolCount += 1;
             result.sources.forEach((source) => sources.push(source));
-            if (result.refused) refusals.push(`${name}: ${result.summary}`);
+            if (result.refused) {
+              refusals.push(`${name}: ${result.summary}`);
+            } else if (name === "get_case_study" && result.output && typeof result.output === "object" && "link" in result.output) {
+              const match = String((result.output as { link: unknown }).link).match(/^\/work\/([a-z0-9-]+)$/i);
+              if (match && !openedCaseStudySlugs.includes(match[1])) {
+                openedCaseStudySlugs.push(match[1]);
+              }
+            } else if (
+              name === "compare_systems" &&
+              result.output &&
+              typeof result.output === "object" &&
+              "systems" in result.output &&
+              Array.isArray((result.output as { systems: unknown }).systems)
+            ) {
+              for (const system of (result.output as { systems: Array<{ link?: unknown }> }).systems) {
+                if (!system || typeof system.link !== "string") continue;
+                const match = system.link.match(/^\/work\/([a-z0-9-]+)$/i);
+                if (match && !openedCaseStudySlugs.includes(match[1])) {
+                  openedCaseStudySlugs.push(match[1]);
+                }
+              }
+            }
 
             const href =
               name === "navigate_to" &&
@@ -980,7 +1002,7 @@ export async function POST(request: Request) {
 
         // appendContextualLinks still runs, but tools already resolved most
         // navigation, so it now only fills gaps.
-        const finalText = appendContextualLinks(message, answer);
+        const finalText = appendContextualLinks(message, answer, openedCaseStudySlugs);
 
         if (streamedText) {
           // The answer already reached the client token-by-token. Only the

@@ -93,6 +93,11 @@ const projectMatchers = projects.map((project) => ({
 
 const projectAnchorMap = new Map(projects.map((project) => [getProjectAnchor(project.slug), project]));
 
+function containsPhrase(normalizedCorpus: string, normalizedPhrase: string) {
+  if (!normalizedPhrase) return false;
+  return ` ${normalizedCorpus} `.includes(` ${normalizedPhrase} `);
+}
+
 const caseStudyMatchers = caseStudies.map((study) => ({
   study,
   phrases: Array.from(
@@ -100,7 +105,6 @@ const caseStudyMatchers = caseStudies.map((study) => ({
       [
         normalizeText(study.title),
         normalizeText(study.slug.replace(/-/g, " ")),
-        ...study.tags.map((tag) => normalizeText(tag)),
         ...study.aliases.map((alias) => normalizeText(alias)),
       ].filter((phrase) => phrase.length > 0)
     )
@@ -111,7 +115,7 @@ export function findMatchingCaseStudies(text: string) {
   const corpus = normalizeText(text);
 
   return caseStudyMatchers
-    .filter(({ phrases }) => phrases.some((phrase) => corpus.includes(phrase)))
+    .filter(({ phrases }) => phrases.some((phrase) => containsPhrase(corpus, phrase)))
     .map(({ study }) => study)
     .slice(0, 2);
 }
@@ -264,7 +268,7 @@ export function findMatchingProjects(text: string) {
   const corpus = normalizeText(text);
 
   return projectMatchers
-    .filter(({ phrases }) => phrases.some((phrase) => phrase.length > 0 && corpus.includes(phrase)))
+    .filter(({ phrases }) => phrases.some((phrase) => containsPhrase(corpus, phrase)))
     .map(({ project }) => project)
     .slice(0, 2);
 }
@@ -337,7 +341,11 @@ function buildInlineLinkSentence(links: InlineLink[]) {
   return `You can ${clauses.slice(0, -1).join(", ")}, and ${lastClause} here.`;
 }
 
-export function appendContextualLinks(userMessage: string, aiResponse: string) {
+export function appendContextualLinks(
+  userMessage: string,
+  aiResponse: string,
+  openedCaseStudySlugs: string[] = []
+) {
   const response = normalizeGeneratedLinks(aiResponse.trim());
   const normalizedUserMessage = normalizeText(userMessage);
   const links: InlineLink[] = [];
@@ -381,16 +389,29 @@ export function appendContextualLinks(userMessage: string, aiResponse: string) {
     addLink({ label: "Work section", href: "#work", kind: "projects" });
   }
 
-  // Case studies are the deepest proof on the site, so surface them whenever the
-  // visitor asks about one by name or asks for architecture-level detail.
-  findMatchingCaseStudies(userMessage).forEach((study) => {
-    addLink({ label: study.title, href: getCaseStudyPath(study.slug), kind: "case-study" });
-  });
+  // Case-study link precedence:
+  // 1. If the answer already links to any /work/<slug>, add none.
+  // 2. Else if tools opened case studies in this turn, link only those (max 2).
+  // 3. Else match the question against title, slug, and aliases only (never tags).
+  const hasCaseStudyLink = /\/work\/[a-z0-9-]+/i.test(response);
+  if (!hasCaseStudyLink) {
+    const openedStudies = Array.from(new Set(openedCaseStudySlugs))
+      .map((slug) => caseStudies.find((study) => study.slug === slug))
+      .filter((study): study is (typeof caseStudies)[number] => study !== undefined)
+      .slice(0, 2);
 
-  if (asksForDetail && links.every((link) => link.kind !== "case-study")) {
-    const [firstMatch] = findMatchingCaseStudies(userMessage);
-    if (firstMatch) {
-      addLink({ label: firstMatch.title, href: getCaseStudyPath(firstMatch.slug), kind: "case-study" });
+    const caseStudiesToLink =
+      openedStudies.length > 0 ? openedStudies : findMatchingCaseStudies(userMessage);
+
+    caseStudiesToLink.forEach((study) => {
+      addLink({ label: study.title, href: getCaseStudyPath(study.slug), kind: "case-study" });
+    });
+
+    if (asksForDetail && openedStudies.length === 0 && links.every((link) => link.kind !== "case-study")) {
+      const [firstMatch] = findMatchingCaseStudies(userMessage);
+      if (firstMatch) {
+        addLink({ label: firstMatch.title, href: getCaseStudyPath(firstMatch.slug), kind: "case-study" });
+      }
     }
   }
 

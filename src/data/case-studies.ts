@@ -146,7 +146,16 @@ export const caseStudies: CaseStudy[] = [
       { metric: "~95%", label: "Share of gain from knowing the schedule" },
     ],
     tags: ["Networking", "Machine Learning", "RDMA", "Python", "Numba"],
-    aliases: ["schedule-aware-cc", "congestion-control", "rdma", "numba", "faizan-ahmed"],
+    aliases: [
+      "schedule-aware-cc",
+      "schedule aware",
+      "learned congestion control",
+      "data center congestion",
+      "congestion-control",
+      "rdma",
+      "numba",
+      "faizan-ahmed",
+    ],
     links: [
       { label: "Code", href: "https://github.com/Abdul-Samad-17/schedule-aware-cc" },
       { label: "Paper", href: "https://github.com/Abdul-Samad-17/schedule-aware-cc/blob/main/paper/schedule-aware-cc-paper.pdf" },
